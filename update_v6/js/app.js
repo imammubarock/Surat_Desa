@@ -2331,6 +2331,9 @@
       currentCitizenData = null;
       currentSelectedTemplate = null;
       if (!prefillData) {
+        sessionStorage.removeItem('active_processing_request_id');
+        sessionStorage.removeItem('keep_existing_number');
+        sessionStorage.removeItem('prefill_pejabat_kode');
         sessionStorage.removeItem('active_processing_request_foto_wajah');
         sessionStorage.removeItem('active_processing_request_foto_ktp');
       }
@@ -3566,6 +3569,8 @@
               const req = list.find(r => r.id === id);
               if (req) {
                 sessionStorage.setItem('active_processing_request_id', id);
+                sessionStorage.removeItem('keep_existing_number');
+                sessionStorage.removeItem('prefill_pejabat_kode');
                 sessionStorage.setItem('active_processing_request_foto_wajah', req.foto_wajah || '');
                 sessionStorage.setItem('active_processing_request_foto_ktp', req.foto_ktp || '');
                 buatSurat(req);
